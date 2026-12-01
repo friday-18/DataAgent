@@ -1,4 +1,6 @@
 import psycopg2
+import os
+from dotenv import load_dotenv
 
 
 class DatabaseUtil:
@@ -77,13 +79,16 @@ class DatabaseUtil:
                 connection.close()
 
 
+load_dotenv()
+
 obj = DatabaseUtil({
-    "host": "localhost",
-    "port": 5432,
-    "user": "postgres",
-    "password": "root",
-    "dbname": "postgres"
+    "host": os.environ['host'],
+    "port": int(os.environ['port']),
+    "user": os.environ['user'],
+    "password": os.environ['password'],
+    "dbname": os.environ['database']
 })
+
 
 result = obj.schema_details("public")
 
